@@ -34,8 +34,10 @@ function copyTree(sourceDir: string, targetDir: string): void {
 
 function main(): void {
   assertSafeOutputDir(outputDir);
-  if (existsSync(outputDir)) rmSync(outputDir, { recursive: true, force: true });
   mkdirSync(outputDir, { recursive: true });
+  for (const entry of readdirSync(outputDir)) {
+    rmSync(join(outputDir, entry), { recursive: true, force: true });
+  }
 
   copyTree(join(repoRoot, 'game'), join(outputDir, 'game'));
   copyTree(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'));
